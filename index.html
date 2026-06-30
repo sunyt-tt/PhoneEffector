@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电话音效果器 · Phone Effect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scene">
+    <h1 class="title">Phone Effect</h1>
+    <p class="subtitle">电话音效果器</p>
+
+    <div class="phone" id="phone">
+      <!-- 听筒（侧面弧形，横放在机身上方） -->
+      <div class="handset" id="handset">
+        <svg class="handset__svg" viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- 听筒主体弧形 -->
+          <path class="handset__body" d="M30,65 C30,65 40,10 120,10 C200,10 210,65 210,65" fill="none" stroke-width="26" stroke-linecap="round"/>
+          <!-- 左耳机 -->
+          <rect class="handset__cap" x="10" y="48" width="40" height="30" rx="10"/>
+          <!-- 右话筒 -->
+          <rect class="handset__cap" x="190" y="48" width="40" height="30" rx="10"/>
+        </svg>
+      </div>
+
+      <!-- 听筒托架 -->
+      <div class="cradle">
+        <div class="cradle__hook cradle__hook--left"></div>
+        <div class="cradle__hook cradle__hook--right"></div>
+      </div>
+
+      <!-- 机身 -->
+      <div class="body">
+        <!-- 圆盘区域 -->
+        <div class="dial" id="dial">
+          <div class="dial__ring"></div>
+          <div class="dial__center" id="dialCenter">
+            <input type="file" id="fileInput" accept="audio/*" hidden>
+            <!-- 未导入/已导入状态 -->
+            <div class="dial__content" id="dialContent">
+              <span class="dial__icon">&#128194;</span>
+              <span class="dial__text" id="dialText">点击导入音频<br>或拖拽文件到此处</span>
+            </div>
+            <!-- 播放状态：频谱 canvas -->
+            <canvas id="spectrumCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- 底部控制区（铭牌） -->
+        <div class="nameplate">
+          <div class="nameplate__controls">
+            <label class="toggle" id="effectToggleLabel">
+              <input type="checkbox" id="effectEnabled" checked>
+              <span class="toggle__track"></span>
+              <span class="toggle__text">电话音</span>
+            </label>
+            <button class="btn-download" id="downloadBtn" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </button>
+          </div>
+          <div class="nameplate__gain">
+            <label>
+              <span>失真</span>
+              <input type="range" id="distortion" min="0" max="100" step="1" value="25">
+              <em id="distortionValue">25%</em>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="status" id="statusText">请点击圆盘导入音频</p>
+  </div>
+
+  <script src="js/AudioFileLoader.js"></script>
+  <script src="js/PhoneEffectProcessor.js"></script>
+  <script src="js/Visualizer.js"></script>
+  <script src="js/AudioEngine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
